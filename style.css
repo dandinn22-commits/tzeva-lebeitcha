@@ -767,3 +767,10 @@ body.access-underline-links a { text-decoration: underline !important; }
   .hero--stairs { padding-bottom: 90px; padding-top: 50px; }
   .hero-steps { height: 40px; }
 }
+
+/* ===== נייד: צמצום הרווחים בין האזורים ===== */
+@media (max-width: 700px) {
+  section, .areas { padding: 40px 0; }
+  .hero { padding: 50px 0; }
+  .hero--stairs { padding: 40px 0 70px; }
+}
