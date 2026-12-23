@@ -774,3 +774,21 @@ body.access-underline-links a { text-decoration: underline !important; }
   .hero { padding: 50px 0; }
   .hero--stairs { padding: 40px 0 70px; }
 }
+
+/* ===== לפני ואחרי: שורה אחת שמחליקים בה ===== */
+.gallery-carousel .carousel-track { min-width: 0; gap: 16px; align-items: stretch; }
+.gallery-carousel .gallery-item { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; padding: 12px; }
+.gallery-carousel .ba-images img { height: 230px; }
+.gallery-carousel .carousel-btn:disabled { opacity: 0.3; cursor: default; }
+.gallery-count { text-align: center; color: #555; font-size: 0.95rem; }
+@media (max-width: 999px) {
+  .gallery-carousel .gallery-item { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 699px) {
+  .gallery .section-sub { margin-bottom: 20px; }
+  .gallery-carousel { margin: 0 -20px; }
+  .gallery-carousel .carousel-btn { display: none; }
+  .gallery-carousel .carousel-track { gap: 12px; padding: 6px 20px 14px; scroll-padding: 0 20px; }
+  .gallery-carousel .gallery-item { flex-basis: 86%; }
+  .gallery-carousel .ba-images img { height: 210px; }
+}

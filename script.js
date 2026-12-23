@@ -85,6 +85,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // גלריית לפני ואחרי: שורה נגללת עם חצים ומונה
+  const galleryTrack = document.getElementById('galleryTrack');
+  if (galleryTrack) {
+    const works = Array.from(galleryTrack.querySelectorAll('.gallery-item'));
+    const prev = document.getElementById('galleryPrev');
+    const next = document.getElementById('galleryNext');
+    const count = document.getElementById('galleryCount');
+
+    const update = () => {
+      const max = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+      const pos = Math.abs(galleryTrack.scrollLeft); // בעברית הגלילה שלילית
+      const step = Math.abs(works[1].offsetLeft - works[0].offsetLeft);
+      const visible = Math.max(1, Math.round(galleryTrack.clientWidth / step));
+      const first = pos >= max - 4 ? works.length - visible + 1 : Math.round(pos / step) + 1;
+      const last = Math.min(first + visible - 1, works.length);
+      count.textContent = visible > 1
+        ? `עבודות ${first} עד ${last} מתוך ${works.length}`
+        : `עבודה ${first} מתוך ${works.length}`;
+      prev.disabled = pos <= 4;
+      next.disabled = pos >= max - 4;
+    };
+    const move = (dir) => galleryTrack.scrollBy({ left: -dir * galleryTrack.clientWidth, behavior: 'smooth' });
+
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    galleryTrack.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   // תפריט נגישות
   const accessToggle = document.getElementById('accessToggle');
   const accessPanel = document.getElementById('accessPanel');

@@ -50,7 +50,7 @@ function gtag_report_conversion(url) {
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223a">
+<link rel="stylesheet" href="style.css?v=20261224a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -251,7 +251,16 @@ function gtag_report_conversion(url) {
   <div class="container">
     <h2>לפני ואחרי</h2>
     <p class="section-sub">כמה דוגמאות לשיפור שצבע טרי יכול לעשות</p>
-    <div class="gallery-grid gallery-grid--four">
+    <div class="carousel gallery-carousel">
+      <button type="button" class="carousel-btn" id="galleryPrev" aria-label="העבודות הקודמות">›</button>
+      <div class="carousel-track" id="galleryTrack" role="group" aria-label="גלריית עבודות" tabindex="0">
+      <div class="gallery-item">
+        <div class="ba-images">
+          <figure><img src="images/gallery-tel-aviv-office-before.jpg" width="600" height="800" alt="קיר לבן במסדרון משרד בתל אביב בתחילת הצביעה בגוון חמרה" loading="lazy" decoding="async"><figcaption>לפני</figcaption></figure>
+          <figure><img src="images/gallery-tel-aviv-office-after.jpg" width="600" height="800" alt="קיר בגוון חמרה במסדרון משרד בתל אביב אחרי הצביעה" loading="lazy" decoding="async"><figcaption>אחרי</figcaption></figure>
+        </div>
+        <h3>צביעת משרד בתל אביב</h3>
+      </div>
       <div class="gallery-item">
         <div class="ba-images">
           <figure><img src="images/gallery-tel-aviv-hallway2.jpg" width="480" height="640" alt="מסדרון בדירה בתל אביב אחרי צביעה בלבן" loading="lazy" decoding="async"></figure>
@@ -332,7 +341,10 @@ function gtag_report_conversion(url) {
         </div>
         <h3>צביעת חדר בדירה</h3>
       </div>
+      </div>
+      <button type="button" class="carousel-btn" id="galleryNext" aria-label="העבודות הבאות">‹</button>
     </div>
+    <p class="gallery-count" id="galleryCount"></p>
   </div>
 </section>
 
@@ -620,7 +632,7 @@ function gtag_report_conversion(url) {
   <a class="access-option" href="accessibility.html">📄 הצהרת נגישות</a>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261224a"></script>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <script src="/lead-alerts.js?v=1" data-brand="צבע ביתך" defer></script>
 </body>
