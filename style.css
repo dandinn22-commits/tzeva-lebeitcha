@@ -160,6 +160,8 @@ section { padding: 70px 0; }
   font-size: 1rem;
   background: var(--light);
 }
+/* דפדפנים מיישרים שדה טלפון לשמאל גם בדף עברי */
+input[type="tel"] { text-align: right; }
 .quick-form-row input:focus { outline: none; border-color: var(--orange); }
 .quick-form .form-status { margin-top: 4px; }
 .quick-form .form-status.success { color: #1a9e5c; }
